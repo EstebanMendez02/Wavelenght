@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wavelength Local - Rueda</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <h1>Wavelength (versión casera)</h1>
+
+    <!-- Configuración de la escala -->
+    <section class="panel">
+      <h2>Escala</h2>
+      <div class="scale-config">
+        <div class="field">
+          <label for="leftLabel">Extremo izquierdo</label>
+          <input id="leftLabel" type="text" placeholder="p. ej. Frío" value="Aburrido" />
+        </div>
+        <div class="field">
+          <label for="rightLabel">Extremo derecho</label>
+          <input id="rightLabel" type="text" placeholder="p. ej. Caliente" value="Emocionante" />
+        </div>
+      </div>
+      <button id="newRoundBtn" class="btn primary">Nueva ronda</button>
+      <p class="hint">
+        1) Escribe los extremos · 2) Pulsa <b>Nueva ronda</b> · 3) El que dará la pista mira la posición secreta.
+      </p>
+    </section>
+
+    <!-- Zona del que da la pista -->
+    <section class="panel">
+      <h2>Pista (solo el que da la pista mira esto)</h2>
+      <div class="secret-area">
+        <p>Posición secreta:</p>
+        <div class="secret-value-wrapper">
+          <span id="secretValue" class="secret-value hidden">--</span>
+          <button id="toggleSecretBtn" class="btn small">Mostrar</button>
+        </div>
+
+        <!-- NUEVO: mini dial gráfico para la pista -->
+        <div id="secretGraphic" class="secret-graphic obscured">
+          <div class="dial dial-mini">
+            <div id="secretMiniMarker" class="dial-pointer dial-pointer-actual"></div>
+          </div>
+        </div>
+
+        <p class="small-text">
+          Gira la pantalla o cúbrela para que solo la vea quien da la pista. Luego vuelve a ocultarla.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- Zona de adivinanza con RUEDA -->
+    <section class="panel">
+      <h2>Adivinen en la escala</h2>
+
+      <div class="dial-wrapper">
+        <span id="leftLabelDisplay" class="label-side">Aburrido</span>
+
+        <div class="dial" id="dial">
+          <div class="dial-bg"></div>
+          <!-- Aguja del secreto (solo se muestra al revelar) -->
+          <div id="actualMarker" class="dial-pointer dial-pointer-actual hidden"></div>
+          <!-- Aguja de la adivinanza -->
+          <div id="guessMarker" class="dial-pointer dial-pointer-guess"></div>
+
+          <div id="dialCenterValue" class="dial-center-value">50</div>
+        </div>
+
+        <span id="rightLabelDisplay" class="label-side">Emocionante</span>
+      </div>
+
+      <p class="dial-help">
+        Toca / haz clic y arrastra sobre la rueda para mover la aguja amarilla.
+      </p>
+
+      <!-- Slider oculto: sigue existiendo por accesibilidad y lógica interna -->
+      <div class="slider-area visually-hidden">
+        <label for="guessRange">Valor interno:</label>
+        <input type="range" id="guessRange" min="0" max="100" value="50" />
+        <div class="slider-values">
+          <span>0</span>
+          <span id="guessValue">50</span>
+          <span>100</span>
+        </div>
+      </div>
+
+      <button id="lockGuessBtn" class="btn success">Confirmar respuesta</button>
+    </section>
+
+    <!-- Resultado -->
+    <section class="panel">
+      <h2>Resultado</h2>
+      <div id="resultBox" class="result-box">
+        <p id="resultText">Empieza una ronda para ver resultados.</p>
+        <p id="detailText" class="detail-text"></p>
+        <p id="scoreText" class="score-text"></p>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
